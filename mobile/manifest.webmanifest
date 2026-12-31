@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "帮你写 HelpU2Write · 移动手写",
+  "short_name": "帮你写",
+  "description": "整卷 PDF 和照片手写、核对与导出，支持自选视觉 API",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f4f6ff",
+  "background_color": "#f4f6ff",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

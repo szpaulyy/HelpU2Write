@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帮你写 HelpU2Write · 在原卷上手写</title><meta name="description" content="打开 PDF 试卷或照片，手写公式、勾画和批注，逐页核对后导出。下载 Windows、Android、Linux 或直接使用网页版。">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="home.css"></head>
+<body><header class="wrap"><a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">帮你写 <small>HelpU2Write</small></a>
+<nav><a href="#download">下载</a><a href="#guide">使用说明</a><a class="outline" href="editor.html">打开工作台</a></nav></header>
+<main><section class="hero"><div class="wrap split">
+<div class="pitch"><div class="kicker"><i></i> HelpU2Write　/　v1.5.1</div>
+<h1>在原卷上，<br>写出<span>你的笔迹<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M5 19 Q124 -1 294 11 Q153 10 95 22" stroke="#f7c646" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
+<p>打开试卷，选好笔迹，点「一键自动作答」。确认发送后，答案会自动写回原卷。没有 API 也能先试样卷。</p>
+<div class="cta"><a class="primary" href="editor.html">继续在网页端使用</a><a href="#download" class="outline">下载应用</a></div>
+<p class="aside">无需注册。下载离线版后，扫描和手写都能在本机完成。</p></div>
+<div class="show"><div class="sheet"><div class="tape"></div><div class="tag">数学练习 <span>一元二次方程</span></div>
+<div class="question">解方程　<i>x</i>² − 5<i>x</i> + 6 = 0。</div>
+<div class="lines"><img id="sample" src="ink0.png" alt="解题步骤手写示例，因式分解得到两个根 2 和 3"><svg class="tick" viewBox="0 0 96 85" aria-hidden="true"><path d="M7 48 C16 48 24 62 31 73 Q53 32 90 7" fill="none" stroke="#e95e46" stroke-width="5" stroke-linecap="round"/></svg></div>
+</div><div class="tabs" aria-label="切换笔迹样张"><button aria-pressed="true" data-i="0">内置手写</button><button aria-pressed="false" data-i="2">YShi</button><button aria-pressed="false" data-i="3">清松秀气</button><button aria-pressed="false" data-i="4">清松 POP</button></div></div>
+</div></section>
+<section class="wrap downloads" id="download"><div class="title"><h2>选择你的设备</h2><a href="SHA256SUMS.txt" download>下载校验值</a></div>
+<div class="rows">
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 6 14 4.3V15H2zm14-2L30 2v13H16zM2 17h12v10.7L2 26zm14 0h14v13l-14-2z"/></svg><div><h3>Windows</h3><p>便携版，运行 EXE 即可。需要 Microsoft Edge。</p></div><a download href="downloads/HelpU2Write-1.5.1.exe">下载 EXE</a></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 24a14 14 0 0128 0z"/><path d="M10 13 6 6m16 7 4-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle fill="white" cx="10" cy="19" r="1.6"/><circle fill="white" cx="22" cy="19" r="1.6"/></svg><div><h3>Android</h3><p>安装 APK 后，从系统文件选择器打开试卷。请使用新版系统 WebView。</p></div><a download href="downloads/HelpU2Write-1.5.1.apk">下载 APK</a></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="24" rx="5" fill="currentColor"/><path d="m8 11 5 5-5 5m8 0h8" fill="none" stroke="white" stroke-width="2.4"/></svg><div><h3>Linux</h3><p>Debian 或 Ubuntu 安装 DEB。其他发行版解压运行 ./HelpU2Write/helpu2write，需 Python 3.8+ 和浏览器。</p></div><div class="links"><a download href="downloads/helpu2write_1.5.1_all.deb">下载 DEB</a><a download href="downloads/HelpU2Write-1.5.1.tar.gz">TAR.GZ</a></div></article>
+<article><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26"/></svg><div><h3>网页版</h3><p>浏览器直接打开。离线使用可下载 ZIP，解压后双击 index.html。</p></div><div class="links"><a href="editor.html">在线使用</a><a download href="downloads/HelpU2Write-web-1.5.1.zip">离线 ZIP</a></div></article>
+</div>
+<!--SOURCE--><details><summary>历史版本下载</summary><div id="history"></div><p>旧版本保留原名称和功能。旧版可能缺少草稿、扫描或个人笔迹功能。</p></details></section>
+<section id="guide"><div class="wrap learn"><div><div class="kicker">使用说明</div><h2>从打开试卷<br>到保存答案</h2></div><div>
+<details open><summary>如何自动填写答案？</summary><p>打开工作台，选择图片或 PDF，设置字形、笔势和大小。点「一键自动作答」，选文字或视觉 API，勾选「直接落笔」，核对发送范围后确认。需要补写时展开「高级编辑」。也可打开演示样卷，点「演示自动落笔」体验预设答案，全程不发送试卷。</p></details><details><summary>如何打开整卷并翻页？</summary><p>点击「打开 PDF」，选择未加密的试卷，最多 48 MB、300 页。用上一页、下一页或页码菜单跳转。每页分别记住笔迹、撤销和重做记录。也可以拍照、选图或打开样卷练习。</p></details>
+<details><summary>怎样让字更像手写？</summary><p>先选字形和笔势，拖动「自然起伏」调节字的大小、倾斜和位置变化，点击「换个写法」预览下一笔。通过「＋ 字体」可载入自己的 TTF、OTF、WOFF 或 WOFF2。</p></details>
+<details><summary>怎么写公式和选择题？</summary><p>在「算式」里输入 x^2、a_1、(x+1)/(2x) 或 √(x+1)，确认预览后点试卷。单选点括号中央，多选点左括号内侧。「手写」可自由划写，打勾、打叉和涂改可以拖出范围。</p></details>
+<details><summary>网络慢或更换网址时怎么办？</summary><p>首次进入工作台会在后台下载字库，首次打开 PDF 或扫描时会加载对应组件。如未加载成功，请刷新重试或下载离线 ZIP。不同网址和应用各自保管字库，原站的字库不会自动迁移。换设备前请保存 JSON 草稿，成品请导出 PDF 或 PNG。</p></details><details><summary>如何拍出自己的笔迹？</summary><p>打开工作台顶部的「我的笔迹」，拍一行自己写的字，或选一张旧笔记照片。框住一行，按顺序输入内容，点「提取单字」。可以拖蓝线调整分字，取消勾选不完整的字，确认后试写。</p>
+<p>建议先拍三行，依次写选项和数字、常用汉字、学科用语。每次最多 24 字。同一个字可保存 8 种写法。收录的字直接用你的笔画，其余字由内置字形参考宽窄、粗细与倾斜补写。可逐字删除或清空。</p><p>字库留在当前设备的应用或浏览器，换设备不会同步，清除应用数据可能丢失。笔迹采集照片不发送给模型。请勿把笔迹照片当成试题发送。</p></details>
+<details><summary>怎样把题目发给自己的 API？</summary><p>在「模型与 API」分别设置文字和视觉服务的地址、模型 ID 与密钥，使用兼容 Chat Completions 的接口。网页版和 Windows 便携版需要服务商允许浏览器跨域访问。密钥仅在当前页面使用。</p><p>文字题点「扫描提取」。优先读取 PDF 文字层，扫描件在本机识别中英文，核对公式和上下标后只发题文。遇到图表题可切到「改用视觉 API」，框选要发的原题，预览后确认。模型不会收到新加的手写图层和个人字库。</p>
+<p>「整卷自动作答」按当前方式逐页处理。文字模式优先采用已经校对的整页题文，单独框选过的内容会按整页重新识别。视觉模式会附相邻页，需支持多图。发送前请移除个人信息并确认费用。可中途取消。点「核对答案」修改文字或重框答位。</p></details>
+<details><summary>可以不用 API 吗？</summary><p>扫描、手写和导出都不需要密钥。要在设备上作答，可在「模型与 API」选择本地模式，载入自备的 GGUF 模型，读图还需要匹配的 mmproj。建议先试小型文字模型。请更新浏览器或系统 WebView，内存不足时大模型可能无法载入。请逐题复核模型结果。</p></details>
+<details><summary>导出后还能修改吗？</summary><p>用「存草稿」保留可编辑的试卷、题文、答案和笔迹，之后可在新版各端打开 JSON 文件。旧版 .dragon 仍可直接打开并另存为 JSON。点「导出 Word」可将已识别题文、当前答案和输入的算式保存为可编辑 DOCX，不含原图和自由手绘笔迹。草稿不含密钥或个人字库，在其他设备上字形可能改变。草稿上限 64 MB，注意妥善保管原卷和题文。</p><p>要打印或分享时选「导出整卷 PDF」或「本页 PNG」。导出稿里能看见你的字，重新打开后无法逐笔撤销。</p></details>
+</div></div></section></main>
+<footer class="wrap"><b>帮你写　HelpU2Write</b><a href="#download">下载应用</a><a href="editor.html">打开工作台</a></footer>
+<script src="home.js"></script></body></html>

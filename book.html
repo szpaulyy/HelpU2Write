@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>整卷联读 · 小做题龙</title><link rel="stylesheet" href="/book.css">
+<link rel="stylesheet" href="/inkisle.css"><link rel="icon" href="/inkisle.svg"><link rel="manifest" href="/inkisle.webmanifest"><meta name="theme-color" content="#4258de"></head>
+<body><header><a href="/">小做题龙</a><span class="slash">/</span><strong>整卷联读</strong><span class="tag">本机识题与落笔</span><div class="spacer"></div>
+<button id="open">打开练习稿</button><button id="pdf">导入 PDF</button><button id="provider" class="solid">自接 API</button><button id="save" class="solid" disabled>保存整卷</button>
+<input type="file" id="draft" accept=".json,application/json,.dragon" hidden><input type="file" id="pick" accept="application/pdf,.pdf" hidden></header>
+<nav><select id="hand" aria-label="字形"></select><label><input id="traces" type="checkbox" checked> 圈点痕迹</label><select id="edition" aria-label="试卷版本"><option value="X">本轮 · 判分后复查</option><option value="W">本轮 · 同卷复算</option><option value="V">本轮 · 本机首答</option><option value="U">上期 · 判分后复查</option><option value="O">上期 · 封存复算</option><option value="T">上期 · Codex 辅助</option><option value="N">上轮 · 本机复算</option><option value="R">上轮 · Codex 辅助</option><option value="">历史 · 续页</option></select><button data-k="M">全国甲卷数学</button><button data-k="P">黑吉辽蒙物理</button><button data-k="C">北京化学</button><button data-k="B">安徽生物</button><button data-k="J">济南多选</button><span id="status" role="status"></span></nav>
+<main><section><div class="tools"><button id="prev">‹</button><b id="page">原卷</b><button id="next">›</button><div class="spacer"></div><button id="review">下一处疑点</button><button id="orig">对照原图</button><button id="zoom">放大</button><button id="export">导出本页</button></div>
+<div id="viewport"><canvas id="paper"></canvas><p id="blank">选择一科查看原卷作答，或导入一份完整 PDF。</p></div></section>
+<aside><div id="heading"></div><div id="list"></div></aside></main>
+<dialog id="how"><h2>导入整卷 PDF</h2><p>请使用同一份连续编号的试卷，每份不超过 32 页、32 MB。跨页题合并识别，长答案优先写在题后空白处，空间不足时附在结束页下方。公式、图形及解答仍需核对。</p>
+<p>本机模型顺序运行，整卷可能需要几十分钟。请保留当前页面。</p>
+<button id="cancel">取消</button><button id="quick">仅识别与复算</button><button class="solid" id="full">本机自动作答</button></dialog>
+<div id="rect" hidden></div>
+<dialog id="settings"><h2>连接你的 API</h2><p>使用兼容 OpenAI 的聊天接口。密钥仅用于本次请求，不保存到练习稿或设置中。</p>
+<label>接口地址<input id="base" type="url" placeholder="https://…/v1" spellcheck="false"></label>
+<label>模型名称<input id="model" placeholder="服务商提供的模型 ID" spellcheck="false"></label>
+<label>API 密钥<input id="secret" type="password" autocomplete="off" placeholder="本机接口可留空"></label>
+<p id="warning"></p><div class="row"><button id="all">全选 / 全不选</button><label><input id="attach" type="checkbox"> 附上原卷裁图</label></div>
+<div id="requests"></div><p id="apiError" role="alert"></p><div class="row"><button id="cancelApi">取消</button><button id="submitApi" class="solid">确认发送所选题目</button></div></dialog>
+<dialog id="photoPanel"><h2>拍照识题</h2>
+<p>用空白试卷，正对镜头拍摄。可以框选一道题或整页，避开姓名、手写内容和无关区域。</p>
+<video id="stream" autoplay muted playsinline hidden></video>
+<div id="frame" hidden><canvas id="snapshot"></canvas><div id="selection" hidden></div></div>
+<p id="photoInfo" role="status"></p>
+<div class="row"><button id="closePhoto">取消</button><button id="filePhoto">选择图片</button><button id="shoot" class="solid" hidden>拍下</button><button id="rotate" hidden>旋转 90°</button><button id="clearCrop" hidden>全图</button><button id="recognize" class="solid" hidden>识别并核对</button></div>
+<input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></dialog>
+<script src="/writer_catalog.js"></script><script src="/book_studio.js"></script><script src="/book_marks.js"></script><script src="/book_photo.js"></script><script src="/book.js"></script><script src="/book_ui.js"></script></body></html>

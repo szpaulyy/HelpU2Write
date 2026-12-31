@@ -1,0 +1,23 @@
+{
+  "id": "/book.html?mode=ink",
+  "name": "帮你写 HelpU2Write",
+  "short_name": "帮你写",
+  "lang": "zh-CN",
+  "description": "本机识题、手写练习与原图导出",
+  "start_url": "/book.html?mode=ink",
+  "display": "standalone",
+  "background_color": "#f5f7fd",
+  "theme_color": "#4156dc",
+  "icons": [
+    {
+      "src": "/inkisle-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/inkisle-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

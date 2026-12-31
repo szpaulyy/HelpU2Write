@@ -1,0 +1,52 @@
+name: Portable checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements-portable.txt
+      - run: python -m pip install -r tests/requirements-portable.txt
+      - run: python tools/check.py
+      - run: python tools/package_apps.py --out dist
+      - run: python tools/build_site.py --packages dist --out public-site
+      - name: Verify the Debian package
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb --info dist/helpu2write_1.5.1_all.deb
+          dpkg-deb --extract dist/helpu2write_1.5.1_all.deb dist/unpacked
+          dist/unpacked/usr/bin/helpu2write --check
+      - name: Check Windows build scripts and Android XML
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($script in 'desktop/build.ps1', 'android/build.ps1') {
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path -LiteralPath $script).Path, [ref]$null, [ref]$parseErrors) | Out-Null
+            if ($parseErrors) { throw ($parseErrors -join [Environment]::NewLine) }
+          }
+          Get-ChildItem -LiteralPath android -Recurse -File -Filter '*.xml' | ForEach-Object {
+            [xml](Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8) | Out-Null
+          }
+          ./desktop/build.ps1 -OutputDir (Resolve-Path dist).Path
+      - run: python tools/package_source.py --output helpu2write-source.zip
+      - run: python tools/package_source.py --verify helpu2write-source.zip

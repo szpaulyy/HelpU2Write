@@ -1,0 +1,86 @@
+# runtime output
+.agent_runs/
+out/
+render_error.log
+*.log
+
+# secrets
+.env
+engine/.env
+
+# fonts are not distributed (license)
+engine/fonts/*.ttf
+engine/fonts/*.otf
+engine/fonts/*.woff2
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# node
+node_modules/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local archives
+*.zip
+
+# Private photos, drafts, local credentials and writer archives
+*.dragon
+.env.*
+!.env.example
+.local-api-*.txt
+*.npz
+*.npy
+*.gguf
+*.safetensors
+*.onnx
+*.pem
+*.key
+*.pfx
+*.gz.tmp
+/local-data/
+/outputs/
+/private/
+/uploads/
+/engine/writer_index_y.json.gz
+/engine/cmap.json
+/writer_catalog.js
+# Desktop builds and data alongside the editor
+/desktop/bin/
+/desktop/obj/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/.idea/
+/dist/
+*.exe
+*.dll
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pass
+*.ttf
+*.otf
+*.woff2
+*.pot
+*.gnt
+*.sqlite*
+*.xopp
+
+# Generated atlas distributed with the app, excluded from source exports.
+mobile/personal.js
+dist/
+/public-site/
+/local-signing/
+*.deb
+*.tar.gz

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,"><title>小做题龙 · 原页作答</title>
+<link rel="stylesheet" href="app.css?v=dragon13c">
+<style>
+#tabs [data-tab=settings],#accPreview,.slider-row:has(#accRange),.rail-block:has(#traceRange),.rail-block:has(#fixRange){display:none!important}
+#dragonPanel{padding:14px;display:grid;gap:10px;background:#f1f5f4;color:#25443c;font-size:13px;border-radius:12px}
+#dragonPanel label{display:grid;gap:4px}
+#dragonPanel textarea{font:14px system-ui;color:#133e34;border:1px solid #bbcfc9;border-radius:6px;padding:6px;width:100%;resize:vertical;box-sizing:border-box}
+#dragonPanel small{line-height:1.55}
+#dragonPanel .transcript-toggle{font:inherit;font-size:12px;color:#256458;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+#dragonPanel .transcript-toggle:hover{text-decoration:underline}
+#dragonPanel .transcript-fields{padding:8px;background:white;border-radius:8px}
+#dragonPanel .transcript-fields textarea{margin:4px 0 8px}
+#dragonPanel div:empty{display:none}
+#dragonPanel .recheck{line-height:1.5;overflow-wrap:anywhere}
+#dragonPanel summary{cursor:pointer;font-weight:600;margin:4px 0 8px}
+.rail-left.editing{display:flex;flex-direction:column}
+.rail-left.editing>*{flex-shrink:0}
+.rail-left.editing #dragonPanel{order:-1}
+.toast-wrap{bottom:92px;pointer-events:none}
+</style></head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">龙</div>
+    <div class="brand-text">
+      <h1>小做题龙</h1>
+      <p>PaperReaper · 原页作答</p>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="solve">主界面</button>
+    <button class="tab" data-tab="settings">本机模式</button>
+  </nav>
+
+  <div class="status-chip" id="statusChip" title="点击进入设置">
+    <span class="dot"></span><span id="statusText">未配置 API</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 主界面 ============ -->
+  <section class="view active" id="view-solve">
+
+    <!-- 顶部控制条 -->
+    <div class="controlbar">
+      <div class="ctl ink-ctl">
+        <span class="ctl-name">墨色</span>
+        <div class="ink-swatches" id="inkSwatches">
+          <button data-ink="heavy" style="--c:#0d0d0d" title="浓黑"></button>
+          <button data-ink="normal" class="active" style="--c:#1c1c1c" title="标准黑"></button>
+          <button data-ink="light" style="--c:#3b3b3b" title="淡墨"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三栏 -->
+    <div class="workspace">
+
+      <!-- 左栏 -->
+      <aside class="rail rail-left">
+        <div class="rail-head">作答要求</div>
+        <textarea id="reqInput" class="area slim" spellcheck="false" placeholder="例如：只做选择题，或只做第1-3题。"></textarea>
+        <div class="row tight">
+          <button class="btn tiny primary" id="btnApplyReq">套用要求</button>
+          <button class="btn tiny ghost" id="btnClearReq">清空</button>
+        </div>
+        <p class="req-preview" id="reqPreview">还没有作答要求</p>
+
+        <div class="rail-block">
+          <div class="rail-head">字迹调节</div>
+          <div class="slider-row">
+            <span class="slider-name">粗细</span>
+            <input type="range" id="weightRange" min="0" max="100" step="5" value="50">
+            <span class="slider-num" id="weightNum">50%</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-name">字号</span>
+            <input type="range" id="sizeRange" min="80" max="150" step="5" value="120">
+            <span class="slider-num" id="sizeNum">120%</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-name">正确率</span>
+            <input type="range" id="accRange" min="60" max="100" step="1" value="95">
+            <span class="slider-num" id="accNum">95%</span>
+          </div>
+          <div class="ink-preview">
+            <span class="ink-sample" id="inkSample">永A1中x8</span>
+            <span class="ink-preview-note" id="inkNote">粗细 / 字号实时样例</span>
+          </div>
+          <p class="preview-line" id="accPreview">6 道选择题：写对 6 道 / 写错 0 道</p>
+        </div>
+
+        <div class="rail-block" style="display:none">
+          <div class="rail-head">涂改</div>
+          <div class="fix-grid" id="fixGrid">
+            <label class="fix-item">
+              <input type="checkbox" value="single" checked>
+              <span class="fix-swatch"><svg viewBox="0 0 48 22"><path d="M7 17L41 5"/></svg></span>
+              <em>单斜杠</em>
+            </label>
+            <label class="fix-item">
+              <input type="checkbox" value="double" checked>
+              <span class="fix-swatch"><svg viewBox="0 0 48 22"><path d="M7 18L39 7"/><path d="M11 14L43 3"/></svg></span>
+              <em>双斜杠</em>
+            </label>
+            <label class="fix-item">
+              <input type="checkbox" value="hline" checked>
+              <span class="fix-swatch"><svg viewBox="0 0 48 22"><path d="M6 11H42"/></svg></span>
+              <em>单横线</em>
+            </label>
+            <label class="fix-item">
+              <input type="checkbox" value="horizontal" checked>
+              <span class="fix-swatch"><svg viewBox="0 0 48 22"><path d="M6 9H42"/><path d="M6 14H42"/></svg></span>
+              <em>双横线</em>
+            </label>
+          </div>
+          <div class="slider-row">
+            <span class="slider-name">涂改率</span>
+            <input type="range" id="corRange" min="0" max="100" step="5" value="35">
+            <span class="slider-num" id="corNum">2 处</span>
+          </div>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-head">做题痕迹</div>
+          <div class="slider-row">
+            <span class="slider-name">数量</span>
+            <input type="range" id="traceRange" min="0" max="100" step="5" value="60">
+            <span class="slider-num" id="traceNum">6 处</span>
+          </div>
+          <p class="hint">圈关键词、题号打勾、划掉错项；0 处就是完全不留痕迹。</p>
+        </div>
+        <section id="dragonPanel" aria-label="逐题作答"></section>
+      </aside>
+
+      <!-- 中栏：成果 -->
+      <section class="board">
+        <div class="board-head">
+          <div class="seg mini" id="viewSeg">
+            <button data-view="origin" class="active">原图</button>
+            <button data-view="result">作答图</button>
+            <button data-view="calib" disabled>校准图</button>
+          </div>
+          <span class="meta" id="stageMeta">等待上传图片</span>
+          <button class="btn tiny ghost scan-open" id="btnScanView" hidden>扫描件</button>
+          <button class="btn tiny ghost scan-open" id="btnDocView" hidden>文档</button>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="dropzone" id="dropzone">
+            <div class="dz-frame">
+              <div class="dz-corner tl"></div><div class="dz-corner tr"></div>
+              <div class="dz-corner bl"></div><div class="dz-corner br"></div>
+              <div class="dz-icon">
+                <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+                  <path d="M8 12h32v26H8z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M8 20h32M17 12v8M31 12v8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M15 30h9M15 35h18M29 28l4 4 6-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+                </svg>
+              </div>
+              <h3>拖入试卷图片或 PDF</h3>
+              <p>也可以按 Ctrl + V 粘贴截图<br>PDF 在本机转页，每份最多 32 页、32 MB</p>
+              <button class="btn primary" id="btnUpload">选择试卷</button>
+              <input type="file" id="fileInput" accept="image/*,.pdf,application/pdf" multiple hidden>
+            </div>
+          </div>
+
+          <div class="canvas-inner" id="canvasInner" hidden>
+            <img id="pageImg" alt="试卷页面">
+            <div class="box-layer" id="boxLayer"></div>
+            <div class="busy-mask" id="busyMask" hidden>
+              <div class="busy-box">
+                <div class="busy-bar"><i></i></div>
+                <p id="busyText">正在处理…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右栏 -->
+      <aside class="rail rail-right">
+        <div class="rail-head">生成</div>
+        <div class="seg" id="outputSeg" hidden>
+          <button class="active" data-output="agent">智能体</button>
+          <button data-output="precise">精准落位</button>
+        </div>
+        <p class="hint" id="outputHint" hidden>智能体：自动识题、解题、落笔并逐题自检。</p>
+
+        <div class="stack">
+          <button class="btn primary block" id="btnAuto">一键作答</button>
+          <button class="btn ghost block" id="btnAnalyze">只扫描 · 手动填答</button>
+          <button class="btn accent block" id="btnSolve" disabled hidden>重新生成作答图</button>
+          <button class="btn primary block" id="btnCompose" hidden>确认位置，生成定稿</button>
+          <button class="btn ghost block" id="btnAgentStop" hidden>中止运行</button>
+        </div>
+        <p class="hint" id="solveHint" hidden>上传图片后直接点「一键作答」。</p>
+
+        <div class="rail-block" id="fontBlock">
+          <div class="rail-head">个人字库 · 调整笔色 <span class="badge" id="fontBadge" hidden>已学习</span></div>
+          <p class="hint">已使用本机个人化中文轮廓。可另外从照片估计墨色和工整度。</p>
+          <div class="font-thumbs" id="fontThumbs"></div>
+          <div class="stack">
+            <button class="btn ghost block" id="btnLearnUpload">导入往期字迹</button>
+            <button class="btn primary block" id="btnLearnApply" disabled>应用照片参数</button>
+            <button class="btn ghost block danger" id="btnLearnClear" hidden>清除学习</button>
+          </div>
+          <p class="hint" id="fontNote"></p>
+          <input type="file" id="fontFileInput" accept="image/*" multiple hidden>
+        </div>
+
+        <div class="rail-block" id="neatBlock" hidden>
+          <div class="rail-head">笔迹细节</div>
+          <div class="slider-row">
+            <span class="slider-name">工整</span>
+            <input type="range" id="neatRange" min="0" max="100" step="5" value="35">
+            <span class="slider-num" id="neatNum">35%</span>
+          </div>
+        </div>
+
+        <div class="log" id="log"></div>
+      </aside>
+    </div>
+
+    <!-- 底部上传 -->
+    <div class="uploadbar">
+      <button class="btn primary" id="btnUploadBottom">选择图片</button>
+      <a class="btn" href="/book.html" target="_blank" rel="noopener">整卷联读</a>
+      <button class="btn" id="dragonDemo">载入示例卷</button>
+      <button class="btn" id="openDragonDraft">打开练习稿</button>
+      <input id="dragonDraftFile" type="file" accept=".json,application/json,.dragon" hidden>
+      <div class="page-strip" id="pageStrip"></div>
+      <button class="btn" id="btnAnsEdit" title="打开作答结果编辑窗，拖动答案位置；定稿后也可再调" disabled>调整 / 二次调节</button>
+      <button class="btn" id="btnExportImage" title="同时导出结果图和校准图" disabled>导出图片</button>
+      <button class="btn tiny danger" id="btnClear" disabled>清空</button>
+    </div>
+  </section>
+
+  <!-- ============ 设置配置 ============ -->
+  <section class="view" id="view-settings">
+    <div class="settings-wrap">
+      <div class="card">
+        <h2>模型密钥</h2>
+        <p class="hint">两套 Key 分开填：识图模型负责「看懂卷面」，解题模型负责「推理并调用落笔工具」。两个都走 OpenAI 兼容协议。</p>
+
+        <div class="key-card">
+          <div class="key-head">
+            <span class="key-no">1</span>
+            <b>识图模型 · Vision</b>
+            <span class="key-state" id="visionState">未配置</span>
+          </div>
+          <p class="hint">把试卷照片转成题目、答案行位置、括号与横线信息。推荐千问 <code>qwen-vl-max</code>（DashScope 兼容模式）。</p>
+          <label class="field-label" for="visionBase">Base URL</label>
+          <input type="text" id="visionBase" class="input" spellcheck="false" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1">
+          <label class="field-label" for="visionModel">模型名</label>
+          <input type="text" id="visionModel" class="input" spellcheck="false" placeholder="qwen-vl-max">
+          <label class="field-label" for="visionKey">API Key</label>
+          <div class="key-row">
+            <input type="password" id="visionKey" class="input" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button class="btn tiny" data-toggle-key="visionKey">显示</button>
+          </div>
+          <label class="field-label">识图引擎</label>
+          <div class="seg mini" id="ocrSeg">
+            <button type="button" data-ocr="auto" class="active">自动</button>
+            <button type="button" data-ocr="local">本地 OCR</button>
+            <button type="button" data-ocr="remote">仅在线</button>
+          </div>
+          <p class="hint" id="ocrNote">本地 OCR 使用本机 Ollama 的 <code>glm-ocr</code>，不联网、不消耗 Key；自动模式会在线失败后回退本地。</p>
+        </div>
+
+        <div class="key-card">
+          <div class="key-head">
+            <span class="key-no">2</span>
+            <b>解题模型 · LLM</b>
+            <span class="key-state" id="llmState">未配置</span>
+          </div>
+          <p class="hint">负责读题、推理、决定每个空写什么，并调度本地落笔工具。推荐 <code>deepseek-chat</code>，可与识图模型共用同一个 Key。</p>
+          <label class="field-label" for="llmBase">Base URL</label>
+          <input type="text" id="llmBase" class="input" spellcheck="false" placeholder="https://api.deepseek.com/v1">
+          <label class="field-label" for="llmModel">模型名</label>
+          <input type="text" id="llmModel" class="input" spellcheck="false" placeholder="deepseek-chat">
+          <label class="field-label" for="llmKey">API Key</label>
+          <div class="key-row">
+            <input type="password" id="llmKey" class="input" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button class="btn tiny" data-toggle-key="llmKey">显示</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn primary" id="btnSave">保存</button>
+          <button class="btn ghost" id="btnTest">测试两个 Key</button>
+          <button class="btn ghost" id="btnClearKeys">清空 Key</button>
+        </div>
+        <p class="hint">Key 只保存在本机浏览器的 localStorage，不会写进项目文件；运行任务时通过本机 localhost 传给本地 Agent，用完即弃。</p>
+      </div>
+
+      <div class="card">
+        <h2>怎么用</h2>
+        <ol class="steps">
+          <li><b>填 Key。</b>在上方分别填入识图模型和解题模型的 Key，点「保存」。</li>
+          <li><b>传图。</b>主界面底部选择图片，或把图片拖进中间画布。</li>
+          <li><b>定要求（可选）。</b>左栏写「只做第 1-6 题」「选择题只写字母」，点「套用要求」。</li>
+          <li><b>生成。</b>点「一键作答」，智能体自动识题、解题、落笔并逐题自检，跑完弹出结果编辑窗。</li>
+          <li><b>微调。</b>在编辑窗里拖动答案框、调潦草程度和墨色；点「确认位置，生成定稿」按你的布局重画（不再调模型）。</li>
+          <li><b>拿走。</b>点「导出」，结果图和校准图一起下载。</li>
+        </ol>
+
+        <h2 class="mt">它怎么工作</h2>
+        <ul class="tips">
+          <li><b>识图：</b>视觉模型只做忠实转写，给出题号、题型和作答行位置，不碰像素坐标。</li>
+          <li><b>解题：</b>语言模型负责推理与答案，逐题决定写什么。</li>
+          <li><b>落笔：</b>本地引擎自己找括号/横线、缩放字号、贴线书写，再回检有没有横向出界。</li>
+          <li><b>验收：</b>只有每一题都 <code>ok:true</code> 才算通过；失败会自动按漂移修正并重试，仍失败就明确报出题号。</li>
+          <li><b>隐私：</b>试卷图片和 Key 只在本机流转；仓库里没有任何真实 Key。</li>
+          <li><b>仿写：</b>右栏「一键作答」下方可导入你以前的作业照片，学习墨色、字号、工整度后再作答。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 扫描件查看 ============ -->
+<div class="scan-modal" id="scanModal" hidden>
+  <div class="scan-panel">
+    <div class="scan-head">
+      <b id="viewerTitle">扫描件</b>
+      <span class="meta" id="scanMeta"></span>
+      <div class="scan-actions">
+        <a class="btn tiny ghost" id="scanOpen" href="#" target="_blank" rel="noopener">新窗口打开</a>
+        <button class="btn tiny" id="scanClose">关闭</button>
+      </div>
+    </div>
+    <div class="scan-body"><img id="scanImg" alt="扫描件"></div>
+  </div>
+</div>
+
+<!-- ============ 作答结果编辑 ============ -->
+<div class="ans-editor" id="ansEditor" hidden>
+  <div class="ans-panel">
+    <div class="ans-head">
+      <b>作答结果</b>
+      <span class="meta" id="ansMeta">可拖动框移动答案，拖右下角改大小</span>
+      <div class="ans-actions">
+        <button class="btn tiny" id="ansCompose">确认位置，生成定稿</button>
+        <button class="btn tiny primary" id="ansExport">导出</button>
+        <button class="btn tiny ghost" id="ansClose">关闭</button>
+      </div>
+    </div>
+    <div class="ans-body">
+      <aside class="ans-lib" id="ansTray">
+        <div class="side-title">答案块库</div>
+        <p class="ans-tray-hint">按住答案块拖到右边卷面对应位置</p>
+        <div class="ans-tray-list" id="ansTrayList"></div>
+      </aside>
+      <div class="ans-stage" id="ansStage">
+        <img id="ansImg" alt="作答结果">
+        <div class="ans-layer" id="ansLayer"></div>
+      </div>
+      <aside class="ans-side">
+        <div class="side-block">
+          <div class="side-title">墨色</div>
+          <div class="seg mini" id="ansInkSeg">
+            <button data-ink="heavy">浓黑</button>
+            <button class="active" data-ink="normal">标准</button>
+            <button data-ink="light">淡墨</button>
+          </div>
+        </div>
+        <div class="side-block">
+          <div class="side-title">潦草程度 <span id="ansSloppyNum">35%</span></div>
+          <input type="range" id="ansSloppy" min="0" max="100" step="5" value="35">
+        </div>
+        <p class="side-hint">选择题已自动落笔，仍可拖动调整；非选择题从左侧答案块库拖到卷面。</p>
+        <div class="side-block">
+          <div class="side-title">已摆放答案</div>
+          <div class="ans-list" id="ansList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="app.js?v=dragon13c"></script>
+</body>
+</html>

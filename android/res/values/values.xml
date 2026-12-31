@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">帮你写</string>
+    <style name="HelpU2Write" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#2446A5</item>
+        <item name="android:statusBarColor">#FAF7F1</item>
+        <item name="android:navigationBarColor">#FAF7F1</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#FAF7F1</item>
+    </style>
+</resources>
