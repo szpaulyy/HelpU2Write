@@ -4,6 +4,11 @@
 
 在试卷原页上书写公式、批注和答案。支持 Windows、Android、Linux 和浏览器。扫描、个人字库、草稿、手写与导出可在本机完成。作答可选自备 GGUF 模型，或分别填写文字、视觉服务的 Chat Completions 接口。
 
+
+[产品官网](https://help-u2-write-dca3f847.base44.app/) · [在线使用](https://help-u2-write-dca3f847.base44.app/editor) · [下载 v1.5.1](https://github.com/szpaulyy/HelpU2Write/releases/tag/v1.5.1)
+
+导入试卷后，设置字形、笔势和字号，再点「一键自动作答」。整卷 PDF 可选「整卷自动作答」。还没配置 API 时，可以用演示样卷体验自动落笔。
+
 ![手写方程示例](website/ink2.png)
 
 ## 从源码运行 1.5.1
